@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>Fourteen Degrees</title>
+<title>포틴 디그리즈</title>
 <meta name="claude:search" content="Fourteen Degrees is an original 3D street racing game that runs in the browser. You race five rivals for three laps around a rocky island at sunset, drifting to earn nitro on a wet road. A render lab switches twelve lighting and graphics techniques on and off while you play. Arcade racer, driving game, WebGL demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An original 3D street racer in the browser. Three laps of a wet island road, five rivals, and a low sun.">
-<meta property="og:title" content="Fourteen Degrees">
-<meta property="og:description" content="An original 3D street racer in the browser. Three laps of a wet island road, five rivals, and a low sun.">
+<meta name="description" content="브라우저에서 달리는 3D 스트리트 레이서. 젖은 섬 도로 3랩, 라이벌 다섯, 낮게 깔린 태양.">
+<meta property="og:title" content="포틴 디그리즈">
+<meta property="og:description" content="브라우저에서 달리는 3D 스트리트 레이서. 젖은 섬 도로 3랩, 라이벌 다섯, 낮게 깔린 태양.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fourteen-degrees.vercel.app/">
 <meta property="og:image" content="https://fourteen-degrees.vercel.app/docs/race.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700;800&family=Saira:wght@400;500;600&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f3efe6;--dim:#c9c3b8;--red:#e8341c;--shade:rgba(14,15,19,.74)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#17151a;color:var(--ink);font:500 16px/1.45 Saira,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+body{margin:0;background:#17151a;color:var(--ink);font:500 16px/1.45 Saira,"Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-h1,h2,.num{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:800;line-height:.92;margin:0}
+h1,h2,.num{font-family:"Saira Extra Condensed",Impact,"Noto Sans KR",sans-serif;font-weight:800;line-height:.92;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -38,15 +38,15 @@ h1,h2,.num{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:800
 #load p{margin:0;max-width:46ch}
 .ready #load{opacity:0;pointer-events:none}
 </style>
-<div id="load"><h1>Fourteen Degrees</h1><div class="bar"><div id="loadBar"></div></div><p id="loadText" role="status">Loading the renderer</p></div>
+<div id="load"><h1>포틴 디그리즈</h1><div class="bar"><div id="loadBar"></div></div><p id="loadText" role="status">렌더러 준비 중</p></div>
 
 <style>
 .panel{position:fixed;left:0;top:0;bottom:0;width:min(440px,100%);padding:clamp(20px,5vh,56px) clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:18px;overflow-y:auto;background:linear-gradient(90deg,rgba(14,15,19,.86),rgba(14,15,19,.62) 65%,transparent);pointer-events:none}
 .panel>*{pointer-events:auto}
-.panel h1{font-size:clamp(56px,10vh,96px)}.panel h2{font-size:clamp(44px,8vh,72px)}
+.panel h1{font-size:clamp(38px,6.4vh,62px);word-break:keep-all}.panel h2{font-size:clamp(34px,6vh,54px);word-break:keep-all}
 .panel p{margin:0;color:var(--dim);max-width:36ch}
 .big{display:flex;flex-direction:column;align-items:stretch;gap:8px;max-width:290px}
-.big button{padding:10px 20px;text-align:left;font:700 26px/1.1 "Saira Extra Condensed",Impact,sans-serif;background:rgba(243,239,230,.13);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .15s}
+.big button{padding:10px 20px;text-align:left;font:700 26px/1.1 "Saira Extra Condensed",Impact,"Noto Sans KR",sans-serif;background:rgba(243,239,230,.13);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .15s}
 .big button:hover{background:rgba(243,239,230,.26)}.big button:first-child{background:var(--red)}.big button:first-child:hover{background:#ff4a2e}
 .big button:focus-visible{outline-offset:-4px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.row>span{width:64px;color:var(--dim)}
@@ -58,33 +58,33 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin:0;f
 @media(max-height:620px){.panel{justify-content:flex-start;gap:12px}dl{grid-template-columns:auto 1fr auto 1fr;max-width:none}}
 </style>
 <section id="menu" class="panel" hidden>
-  <h1>Fourteen Degrees</h1>
-  <p>Three laps of a wet island road, five rivals, and a sun that sits 14° above the sea.</p>
-  <div class="big"><button id="go">Race</button><button id="free">Free drive</button></div>
-  <div class="row"><span>Paint</span><div id="paints" class="row"></div></div>
-  <div class="row"><span>Quality</span><div class="seg"><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button><button data-q="ultra">Ultra</button></div></div>
-  <dl><dt>W A S D / arrows</dt><dd>Drive</dd><dt>Space</dt><dd>Handbrake drift, fills nitro</dd><dt>Shift</dt><dd>Nitro</dd><dt>C, R, M</dt><dd>Camera, reset, sound</dd><dt>Esc</dt><dd>Pause, render lab</dd></dl>
+  <h1>포틴 디그리즈</h1>
+  <p>젖은 섬 도로 3랩, 라이벌 다섯, 해수면 위 14도에 걸린 태양.</p>
+  <div class="big"><button id="go">레이스</button><button id="free">자유 주행</button></div>
+  <div class="row"><span>색상</span><div id="paints" class="row"></div></div>
+  <div class="row"><span>품질</span><div class="seg"><button data-q="low">낮음</button><button data-q="medium">중간</button><button data-q="high">높음</button><button data-q="ultra">최고</button></div></div>
+  <dl><dt>W A S D / 방향키</dt><dd>주행</dd><dt>Space</dt><dd>핸드브레이크 드리프트, 니트로 충전</dd><dt>Shift</dt><dd>니트로</dd><dt>C, R, M</dt><dd>카메라, 리셋, 사운드</dd><dt>Esc</dt><dd>일시정지, 렌더 랩</dd></dl>
 </section>
 <section id="pause" class="panel" hidden>
-  <h2>Paused</h2><p>Drag to look around the car. The render lab works while you drive too.</p>
-  <div class="big"><button id="resume">Resume</button><button id="restart">Restart</button><button id="quit">Quit to menu</button></div>
-  <div class="row"><span>Quality</span><div class="seg"><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button><button data-q="ultra">Ultra</button></div></div>
+  <h2>일시정지</h2><p>드래그해서 차 주변을 둘러보세요. 렌더 랩은 주행 중에도 동작합니다.</p>
+  <div class="big"><button id="resume">계속하기</button><button id="restart">다시 시작</button><button id="quit">메뉴로 나가기</button></div>
+  <div class="row"><span>품질</span><div class="seg"><button data-q="low">낮음</button><button data-q="medium">중간</button><button data-q="high">높음</button><button data-q="ultra">최고</button></div></div>
 </section>
 <section id="done" class="panel" hidden>
   <h2 id="doneTitle"></h2><div id="doneRows"></div><p id="doneBest"></p>
-  <div class="big"><button id="again">Race again</button><button id="back">Menu</button></div>
+  <div class="big"><button id="again">다시 레이스</button><button id="back">메뉴</button></div>
 </section>
 
 <style>
 #lab{position:fixed;right:0;top:50%;transform:translateY(-50%);width:270px;max-height:100%;overflow-y:auto;padding:16px;background:var(--shade)}
 #lab h2{font-size:30px;margin-bottom:8px}#labRows{display:grid}
 #labRows button{display:flex;gap:10px;align-items:center;min-height:38px;padding:0 6px;text-align:left;color:#9d988f}#labRows button[aria-pressed=true]{color:var(--ink)}
-#labRows button::after{content:"Off";margin-left:auto;font-size:14px}#labRows button[aria-pressed=true]::after{content:"On";color:#ff8b73}
+#labRows button::after{content:"꺼짐";margin-left:auto;font-size:14px}#labRows button[aria-pressed=true]::after{content:"켜짐";color:#ff8b73}
 #labRows button:hover{background:rgba(255,255,255,.08)}kbd{font:600 14px Saira,sans-serif;width:22px;text-align:center;border:1px solid currentColor;opacity:.75}
 #labAll{margin-top:8px;padding:0 14px;background:rgba(243,239,230,.14);width:100%}
 @media(max-width:720px){#lab{top:auto;bottom:0;transform:none;width:100%;max-height:44%}#labRows{grid-template-columns:1fr 1fr}#pause{justify-content:flex-start}}
 </style>
-<aside id="lab" hidden><h2>Render lab</h2><div id="labRows"></div><button id="labAll">Turn all off</button></aside>
+<aside id="lab" hidden><h2>렌더 랩</h2><div id="labRows"></div><button id="labAll">모두 끄기</button></aside>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.55)}
@@ -107,10 +107,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin:0;f
   <div id="laps"><div id="lap" class="num"></div><div id="time" class="num"></div><div id="bestT"></div></div>
   <canvas id="map"></canvas>
   <div id="tach"><svg viewBox="0 0 250 210" fill="none"><path d="M34 196A104 104 0 1 1 226 128" stroke="rgba(14,15,19,.55)" stroke-width="15"/><path d="M34 196A104 104 0 1 1 226 128" stroke="#e8341c" stroke-width="15" stroke-dasharray="26 999" stroke-dashoffset="-392"/><path id="arc" d="M34 196A104 104 0 1 1 226 128" stroke-width="8"/></svg><span id="kmh" class="num">0</span><span id="unit">km/h</span><span id="gear" class="num">1</span><div id="nosW"><div id="nos"></div></div></div>
-  <button id="pauseBtn">Pause</button>
+  <button id="pauseBtn">일시정지</button>
 </div>
 <div id="toast" class="num" role="status"></div>
-<div id="pads" hidden><div><button data-t="l">Left</button><button data-t="r">Right</button></div><div><button data-t="nitro">Nitro</button><button data-t="hand">Drift</button><button data-t="brake">Brake</button><button data-t="gas">Gas</button></div></div>
+<div id="pads" hidden><div><button data-t="l">좌</button><button data-t="r">우</button></div><div><button data-t="nitro">니트로</button><button data-t="hand">드리프트</button><button data-t="brake">브레이크</button><button data-t="gas">가속</button></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="src/main.js"></script>

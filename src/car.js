@@ -148,7 +148,7 @@ export function makeCar({ color = 0x8a1410, wing = 'gt', detail = true, rim = 0x
     const st = new THREE.Group(), sp = new THREE.Group(); st.position.set(x, y, z); if (z < 0) st.scale.setScalar(RR / FR); const fl = new THREE.Group(); fl.rotation.y = x > 0 ? 0 : Math.PI; st.add(fl); fl.add(sp); group.add(st);
     add(G.wheel, parts, true, sp); const s = add(G.spokes, parts, false, sp), d = add(G.disc, discM, false, fl); d.visible = false; wheels.push({ steer: st, spin: sp, spokes: s, disc: d, dir: x > 0 ? 1 : -1, front: z > 0, r: y });
   }
-  // the "placeholder box" for switch 6
+  // the "자리표시자 박스" for switch 6
   const crude = new THREE.Group(), cm = patch(new THREE.MeshStandardMaterial({ color, roughness: .6 }), { key: 'crude', delta }), cd = patch(new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .8 }), { key: 'crude', delta });
   add(new THREE.BoxGeometry(1.9, .6, 4.4).translate(0, .55, 0), cm, true, crude); add(new THREE.BoxGeometry(1.5, .4, 2).translate(0, 1.02, -.2), cd, true, crude); for (const [x, z] of [[.85, FW], [-.85, FW], [.85, RW], [-.85, RW]]) add(new THREE.CylinderGeometry(.35, .35, .25, 12).rotateZ(Math.PI / 2).translate(x, .35, z), cd, true, crude);
   crude.visible = false; group.add(crude);
