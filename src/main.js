@@ -129,4 +129,4 @@ async function boot() {
 }
 // the rock shed goes where the sun comes in from the side, on a stretch that is not too tight
 function pickGallery(track) { const L = 126; let best = -9, s0 = 700; for (let s = 260; s < track.L - 420; s += 20) { let k = 0, a = 0; for (let q = 0; q <= L; q += 14) { const p = track.at(s + q); k = Math.max(k, Math.abs(p.k)); a += (p.tz * U.uSun.value.x - p.tx * U.uSun.value.z) / 10; } const v = a - k * 40; if (v > best) { best = v; s0 = s; } } return { s0, s1: s0 + L }; }
-boot().catch((e) => { console.error(e); $('loadText').textContent = 'The game could not start: ' + e.message; });
+boot().catch((e) => { console.error(e); $('loadText').textContent = '게임을 시작하지 못했습니다: ' + e.message; });
